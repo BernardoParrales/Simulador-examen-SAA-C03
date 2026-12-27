@@ -1,0 +1,1592 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "s3-versioning",
+      "title": "S3 Versioning",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+      "aliases": [
+        "bucket con versioning",
+        "bucket versionado",
+        "buckets versionados",
+        "bucket con versionado",
+        "versionado de S3",
+        "S3 Versioning",
+        "versioning",
+        "versionado",
+        "versioning-enabled bucket",
+        "versioned bucket",
+        "versioned buckets"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "vpc",
+      "title": "Amazon VPC",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+      "aliases": [
+        "Amazon VPC",
+        "VPC",
+        "VPCs",
+        "Virtual Private Cloud"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "az",
+      "title": "Zona de disponibilidad (AZ)",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+      "aliases": [
+        "zonas de disponibilidad",
+        "zona de disponibilidad",
+        "Availability Zones",
+        "Availability Zone",
+        "AZs",
+        "AZ"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "aws-region",
+      "title": "Región AWS",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+      "aliases": [
+        "AWS Region",
+        "AWS Regions",
+        "región de AWS",
+        "regiones de AWS",
+        "región AWS",
+        "regiones AWS"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "igw",
+      "title": "Internet gateway",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+      "aliases": [
+        "internet gateway",
+        "internet gateways",
+        "gateway de internet",
+        "puerta de enlace de internet",
+        "IGW"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "alb-public",
+      "title": "ALB público",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#load-balancer-scheme",
+      "aliases": [
+        "ALB público",
+        "ALB publico",
+        "public ALB",
+        "internet-facing ALB",
+        "ALB orientado a internet",
+        "internet-facing Application Load Balancer"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "alb-internal",
+      "title": "ALB interno",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html#load-balancer-scheme",
+      "aliases": [
+        "ALB interno",
+        "internal ALB",
+        "internal Application Load Balancer"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "alb",
+      "title": "Application Load Balancer (ALB)",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+      "aliases": [
+        "Application Load Balancer",
+        "Application Load Balancers",
+        "ALB",
+        "ALBs"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "nlb",
+      "title": "Network Load Balancer (NLB)",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+      "aliases": [
+        "Network Load Balancer",
+        "Network Load Balancers",
+        "NLB",
+        "NLBs"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "subnet",
+      "title": "Subred pública o privada",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+      "aliases": [
+        "subredes públicas",
+        "subredes privadas",
+        "subred pública",
+        "subred privada",
+        "subredes",
+        "subred",
+        "public subnets",
+        "private subnets",
+        "public subnet",
+        "private subnet",
+        "subnets",
+        "subnet"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "route-table",
+      "title": "Tabla de rutas",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html",
+      "aliases": [
+        "tablas de rutas",
+        "tabla de rutas",
+        "route tables",
+        "route table"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "security-group",
+      "title": "Security group",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+      "aliases": [
+        "grupos de seguridad",
+        "grupo de seguridad",
+        "security groups",
+        "security group",
+        "SGs",
+        "SG"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "nacl",
+      "title": "Network ACL (NACL)",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html",
+      "aliases": [
+        "Network ACLs",
+        "Network ACL",
+        "NACLs",
+        "NACL",
+        "ACL de red",
+        "ACLs de red"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "nat-regional",
+      "title": "NAT gateway regional",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html",
+      "aliases": [
+        "NAT gateway regional",
+        "NAT regional",
+        "regional NAT gateway"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "nat",
+      "title": "NAT gateway",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "aliases": [
+        "NAT gateways",
+        "NAT gateway",
+        "gateway NAT",
+        "gateways NAT",
+        "NAT zonal",
+        "NAT"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "gateway-endpoint",
+      "title": "Gateway endpoint",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html",
+      "aliases": [
+        "gateway endpoints",
+        "gateway endpoint",
+        "endpoint de gateway",
+        "endpoints de gateway"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "interface-endpoint",
+      "title": "Interface endpoint / PrivateLink",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html",
+      "aliases": [
+        "interface endpoints",
+        "interface endpoint",
+        "endpoint de interfaz",
+        "endpoints de interfaz",
+        "PrivateLink",
+        "VPC endpoint",
+        "VPC endpoints"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "peering",
+      "title": "VPC peering",
+      "url": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html",
+      "aliases": [
+        "VPC peering",
+        "peering"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "transit",
+      "title": "Transit Gateway",
+      "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+      "aliases": [
+        "Transit Gateway",
+        "Transit Gateways"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "direct-connect",
+      "title": "AWS Direct Connect",
+      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+      "aliases": [
+        "AWS Direct Connect",
+        "Direct Connect"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "vpn",
+      "title": "Site-to-Site VPN",
+      "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html",
+      "aliases": [
+        "Site-to-Site VPN",
+        "VPN",
+        "VPNs"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "flow-logs",
+      "title": "VPC Flow Logs",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
+      "aliases": [
+        "VPC Flow Logs",
+        "Flow Logs"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "cidr",
+      "title": "Bloque CIDR",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html",
+      "aliases": [
+        "CIDR",
+        "CIDRs"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "s3",
+      "title": "Amazon S3 y buckets",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+      "aliases": [
+        "Amazon S3",
+        "S3",
+        "buckets",
+        "bucket"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "s3-lifecycle",
+      "title": "S3 Lifecycle",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html",
+      "aliases": [
+        "S3 Lifecycle",
+        "lifecycle",
+        "ciclo de vida"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "s3-classes",
+      "title": "Clases de almacenamiento S3",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+      "aliases": [
+        "storage classes",
+        "storage class",
+        "clases de almacenamiento",
+        "clase de almacenamiento",
+        "S3 Standard-IA",
+        "Standard-IA",
+        "S3 One Zone-IA",
+        "One Zone-IA",
+        "S3 Glacier Deep Archive",
+        "Glacier Deep Archive",
+        "S3 Glacier Flexible Retrieval",
+        "Glacier Flexible Retrieval",
+        "S3 Glacier Instant Retrieval",
+        "Glacier Instant Retrieval",
+        "Glacier",
+        "S3 Standard"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "s3-intelligent",
+      "title": "S3 Intelligent-Tiering",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html",
+      "aliases": [
+        "S3 Intelligent-Tiering",
+        "Intelligent-Tiering"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "s3-encryption",
+      "title": "Cifrado de S3",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html",
+      "aliases": [
+        "SSE-S3",
+        "SSE-KMS",
+        "DSSE-KMS",
+        "S3 encryption",
+        "cifrado de S3"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "s3-lock",
+      "title": "S3 Object Lock",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+      "aliases": [
+        "S3 Object Lock",
+        "Object Lock",
+        "governance mode",
+        "compliance mode",
+        "modo governance",
+        "modo compliance",
+        "retención WORM",
+        "WORM"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "s3-replication",
+      "title": "Replicación de S3",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html",
+      "aliases": [
+        "S3 replication",
+        "replicación de S3",
+        "Cross-Region Replication",
+        "Same-Region Replication",
+        "S3 RTC",
+        "Replication Time Control",
+        "CRR",
+        "SRR"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "s3-ownership",
+      "title": "S3 Object Ownership",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html",
+      "aliases": [
+        "Object Ownership",
+        "Bucket owner enforced"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "s3-public",
+      "title": "S3 Block Public Access",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+      "aliases": [
+        "Block Public Access",
+        "bloqueo de acceso público"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "s3-multipart",
+      "title": "Multipart upload",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "aliases": [
+        "multipart upload",
+        "multipart uploads",
+        "carga multiparte",
+        "cargas multiparte",
+        "AbortIncompleteMultipartUpload"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "s3-acceleration",
+      "title": "S3 Transfer Acceleration",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration-getting-started.html",
+      "aliases": [
+        "S3 Transfer Acceleration",
+        "Transfer Acceleration"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "cloudfront",
+      "title": "Amazon CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "aliases": [
+        "Amazon CloudFront",
+        "CloudFront"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "oac",
+      "title": "CloudFront: OAC y OAI",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "aliases": [
+        "Origin Access Control",
+        "OAC",
+        "OAI",
+        "Origin Access Identity"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "cache-key",
+      "title": "Cache key de CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html",
+      "aliases": [
+        "cache key",
+        "clave de caché"
+      ],
+      "checkedAt": "2026-10-10",
+      "requiresAny": [
+        "CloudFront"
+      ]
+    },
+    {
+      "id": "accelerator",
+      "title": "AWS Global Accelerator",
+      "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html",
+      "aliases": [
+        "AWS Global Accelerator",
+        "Global Accelerator"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "route53",
+      "title": "Amazon Route 53 y DNS",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+      "aliases": [
+        "Amazon Route 53",
+        "Route 53",
+        "Route53",
+        "DNS"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "routing-policy",
+      "title": "Políticas de Route 53",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html",
+      "aliases": [
+        "weighted routing",
+        "latency routing",
+        "failover routing",
+        "geolocation routing",
+        "routing policy",
+        "políticas de enrutamiento",
+        "enrutamiento ponderado",
+        "enrutamiento por latencia",
+        "enrutamiento de failover"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "ec2",
+      "title": "Amazon EC2",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html",
+      "aliases": [
+        "Amazon EC2",
+        "EC2",
+        "Elastic Compute Cloud"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "spot",
+      "title": "Instancias Spot",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html",
+      "aliases": [
+        "Spot Instances",
+        "Spot Instance",
+        "instancias Spot",
+        "instancia Spot",
+        "Spot Fleet",
+        "Spot"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "ec2-purchase",
+      "title": "Modelos de compra de EC2",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html",
+      "aliases": [
+        "On-Demand",
+        "Reserved Instances",
+        "Reserved Instance",
+        "instancias reservadas",
+        "instancia reservada",
+        "reservas de capacidad",
+        "Capacity Reservations",
+        "Capacity Reservation",
+        "RI"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "savings",
+      "title": "Savings Plans",
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+      "aliases": [
+        "Savings Plans",
+        "Savings Plan",
+        "Compute Savings Plans",
+        "EC2 Instance Savings Plans"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "asg",
+      "title": "EC2 Auto Scaling",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/policy_creating.html",
+      "aliases": [
+        "EC2 Auto Scaling",
+        "Auto Scaling Group",
+        "Auto Scaling groups",
+        "Auto Scaling",
+        "AutoScaling",
+        "ASG",
+        "ASGs",
+        "target tracking"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "placement",
+      "title": "Placement groups",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html",
+      "aliases": [
+        "placement groups",
+        "placement group",
+        "grupo de colocación",
+        "grupos de colocación"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "ena",
+      "title": "Enhanced networking",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/enhanced-networking.html",
+      "aliases": [
+        "enhanced networking",
+        "ENA",
+        "Elastic Network Adapter"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "instance-store",
+      "title": "EC2 instance store",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html",
+      "aliases": [
+        "instance store",
+        "Instance Store",
+        "almacenamiento de instancia",
+        "almacenamiento de instancias"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "ami",
+      "title": "Amazon Machine Image (AMI)",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html",
+      "aliases": [
+        "Amazon Machine Image",
+        "Amazon Machine Images",
+        "AMI",
+        "AMIs"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "imds",
+      "title": "Instance Metadata Service (IMDS)",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
+      "aliases": [
+        "Instance Metadata Service",
+        "IMDSv2",
+        "IMDSv1",
+        "IMDS",
+        "metadatos de instancia"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "ebs",
+      "title": "Amazon EBS",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+      "aliases": [
+        "Amazon EBS",
+        "EBS",
+        "gp3",
+        "gp2",
+        "io2",
+        "io1",
+        "st1",
+        "sc1"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "ebs-snapshot",
+      "title": "Snapshots de EBS",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html",
+      "aliases": [
+        "EBS snapshots",
+        "EBS snapshot",
+        "snapshots de EBS",
+        "snapshot de EBS"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "ebs-multiattach",
+      "title": "EBS Multi-Attach",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html",
+      "aliases": [
+        "EBS Multi-Attach",
+        "Multi-Attach"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "efs",
+      "title": "Amazon EFS",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/features.html",
+      "aliases": [
+        "Amazon EFS",
+        "EFS",
+        "Elastic File System"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "fsx-lustre",
+      "title": "FSx for Lustre",
+      "url": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html",
+      "aliases": [
+        "FSx for Lustre",
+        "Lustre"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "fsx-windows",
+      "title": "FSx for Windows File Server",
+      "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html",
+      "aliases": [
+        "FSx for Windows File Server",
+        "FSx for Windows",
+        "FSx Windows"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "storage-gateway",
+      "title": "AWS Storage Gateway",
+      "url": "https://docs.aws.amazon.com/storagegateway/latest/userguide/WhatIsStorageGateway.html",
+      "aliases": [
+        "AWS Storage Gateway",
+        "Storage Gateway",
+        "File Gateway",
+        "Volume Gateway",
+        "Tape Gateway"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "datasync",
+      "title": "AWS DataSync",
+      "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+      "aliases": [
+        "AWS DataSync",
+        "DataSync"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "dms",
+      "title": "AWS Database Migration Service",
+      "url": "https://docs.aws.amazon.com/dms/",
+      "aliases": [
+        "Database Migration Service",
+        "AWS DMS",
+        "DMS"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "rds",
+      "title": "Amazon RDS",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+      "aliases": [
+        "Amazon RDS",
+        "RDS"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "rds-multiaz",
+      "title": "RDS Multi-AZ",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+      "aliases": [
+        "RDS Multi-AZ",
+        "Multi-AZ DB"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "read-replica",
+      "title": "Réplicas de lectura de RDS",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+      "aliases": [
+        "read replicas",
+        "read replica",
+        "réplicas de lectura",
+        "réplica de lectura"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "aurora",
+      "title": "Amazon Aurora",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+      "aliases": [
+        "Amazon Aurora",
+        "Aurora",
+        "Aurora Serverless"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "aurora-reader",
+      "title": "Endpoint de lectura de Aurora",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html",
+      "aliases": [
+        "reader endpoint",
+        "endpoint de lectura"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "rds-proxy",
+      "title": "Amazon RDS Proxy",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+      "aliases": [
+        "Amazon RDS Proxy",
+        "RDS Proxy"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "dynamodb",
+      "title": "Amazon DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+      "aliases": [
+        "Amazon DynamoDB",
+        "DynamoDB"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "dynamodb-global",
+      "title": "DynamoDB global tables",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html",
+      "aliases": [
+        "DynamoDB global tables",
+        "global tables",
+        "tablas globales",
+        "MREC",
+        "MRSC"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "dax",
+      "title": "DynamoDB Accelerator (DAX)",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html",
+      "aliases": [
+        "DynamoDB Accelerator",
+        "DAX"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "dynamodb-keys",
+      "title": "Partition keys de DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+      "aliases": [
+        "partition keys",
+        "partition key",
+        "clave de partición",
+        "claves de partición"
+      ],
+      "checkedAt": "2026-10-10",
+      "requiresAny": [
+        "DynamoDB",
+        "DAX"
+      ]
+    },
+    {
+      "id": "ttl",
+      "title": "Time to Live en DynamoDB",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html",
+      "aliases": [
+        "Time to Live",
+        "TTL"
+      ],
+      "checkedAt": "2026-10-11",
+      "requiresAny": [
+        "DynamoDB",
+        "DAX"
+      ]
+    },
+    {
+      "id": "elasticache",
+      "title": "Amazon ElastiCache",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html",
+      "aliases": [
+        "Amazon ElastiCache",
+        "ElastiCache",
+        "ElastiCache for Redis",
+        "ElastiCache for Memcached"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "lambda",
+      "title": "AWS Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html",
+      "aliases": [
+        "AWS Lambda",
+        "Lambda"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "lambda-concurrency",
+      "title": "Concurrencia reservada de Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html",
+      "aliases": [
+        "reserved concurrency",
+        "concurrencia reservada"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "lambda-provisioned",
+      "title": "Concurrencia aprovisionada de Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+      "aliases": [
+        "provisioned concurrency",
+        "concurrencia aprovisionada"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "lambda-memory",
+      "title": "Memoria y CPU en Lambda",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
+      "aliases": [
+        "Lambda memory",
+        "memoria de Lambda"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "sqs",
+      "title": "Amazon SQS",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+      "aliases": [
+        "Amazon SQS",
+        "SQS",
+        "Simple Queue Service"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "sqs-fifo",
+      "title": "SQS FIFO",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html",
+      "aliases": [
+        "SQS FIFO",
+        "FIFO queue",
+        "FIFO queues",
+        "colas FIFO",
+        "cola FIFO"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "sqs-visibility",
+      "title": "Visibility timeout de SQS",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+      "aliases": [
+        "visibility timeout",
+        "tiempo de visibilidad",
+        "tiempo de espera de visibilidad"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "sqs-polling",
+      "title": "Sondeo corto y largo de SQS",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html",
+      "aliases": [
+        "long polling",
+        "short polling",
+        "sondeo largo",
+        "sondeo corto"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "sqs-dlq",
+      "title": "Dead-letter queue (DLQ)",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+      "aliases": [
+        "dead-letter queue",
+        "dead-letter queues",
+        "DLQ",
+        "cola de mensajes fallidos",
+        "cola de mensajes no procesables"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "sns",
+      "title": "Amazon SNS",
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html",
+      "aliases": [
+        "Amazon SNS",
+        "SNS",
+        "Simple Notification Service"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "fanout",
+      "title": "SNS y SQS: fan-out",
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+      "aliases": [
+        "fan-out",
+        "fanout",
+        "fan out"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "kinesis",
+      "title": "Kinesis Data Streams",
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+      "aliases": [
+        "Kinesis Data Streams",
+        "Kinesis",
+        "shards",
+        "shard"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "firehose",
+      "title": "Amazon Data Firehose",
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+      "aliases": [
+        "Kinesis Data Firehose",
+        "Amazon Data Firehose",
+        "Data Firehose",
+        "Firehose"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "eventbridge",
+      "title": "Amazon EventBridge",
+      "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html",
+      "aliases": [
+        "Amazon EventBridge",
+        "EventBridge"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "step-functions",
+      "title": "AWS Step Functions",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+      "aliases": [
+        "AWS Step Functions",
+        "Step Functions"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "mq",
+      "title": "Amazon MQ",
+      "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html",
+      "aliases": [
+        "Amazon MQ",
+        "ActiveMQ",
+        "RabbitMQ"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "ecs",
+      "title": "Amazon ECS",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html",
+      "aliases": [
+        "Amazon ECS",
+        "ECS",
+        "Elastic Container Service"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "eks",
+      "title": "Amazon EKS",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+      "aliases": [
+        "Amazon EKS",
+        "EKS",
+        "Elastic Kubernetes Service"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "fargate",
+      "title": "AWS Fargate",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+      "aliases": [
+        "AWS Fargate",
+        "Fargate"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "beanstalk",
+      "title": "AWS Elastic Beanstalk",
+      "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html",
+      "aliases": [
+        "AWS Elastic Beanstalk",
+        "Elastic Beanstalk"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "api-gateway",
+      "title": "Amazon API Gateway",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html",
+      "aliases": [
+        "Amazon API Gateway",
+        "API Gateway"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "iam",
+      "title": "AWS IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html",
+      "aliases": [
+        "AWS IAM",
+        "IAM",
+        "Identity and Access Management"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "iam-policy",
+      "title": "Evaluación de políticas IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+      "aliases": [
+        "IAM policies",
+        "IAM policy",
+        "políticas IAM",
+        "política IAM",
+        "explicit deny",
+        "denegación explícita",
+        "Deny",
+        "least privilege",
+        "mínimo privilegio"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "iam-role",
+      "title": "Roles de IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+      "aliases": [
+        "IAM role",
+        "IAM roles",
+        "rol IAM",
+        "roles IAM",
+        "rol de IAM",
+        "roles de IAM"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "sts",
+      "title": "AWS STS y credenciales temporales",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
+      "aliases": [
+        "AWS STS",
+        "STS",
+        "AssumeRole",
+        "credenciales temporales",
+        "temporary credentials"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "passrole",
+      "title": "IAM PassRole",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+      "aliases": [
+        "iam:PassRole",
+        "PassRole"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "permission-boundary",
+      "title": "Permissions boundary de IAM",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "aliases": [
+        "permissions boundary",
+        "permission boundary",
+        "límite de permisos",
+        "límites de permisos"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "kms",
+      "title": "AWS KMS",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+      "aliases": [
+        "AWS KMS",
+        "KMS",
+        "Key Management Service"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "kms-crossaccount",
+      "title": "Claves KMS entre cuentas",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+      "aliases": [
+        "KMS key policy",
+        "política de clave KMS"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "secrets",
+      "title": "AWS Secrets Manager",
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html",
+      "aliases": [
+        "AWS Secrets Manager",
+        "Secrets Manager"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "ssm",
+      "title": "AWS Systems Manager",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html",
+      "aliases": [
+        "AWS Systems Manager",
+        "Systems Manager",
+        "Session Manager",
+        "SSM",
+        "Parameter Store"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "organizations",
+      "title": "AWS Organizations",
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html",
+      "aliases": [
+        "AWS Organizations",
+        "Organizations",
+        "facturación consolidada",
+        "consolidated billing"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "scp",
+      "title": "Service control policies (SCP)",
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+      "aliases": [
+        "Service Control Policies",
+        "Service Control Policy",
+        "SCP",
+        "SCPs"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "cognito",
+      "title": "Amazon Cognito",
+      "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html",
+      "aliases": [
+        "Amazon Cognito",
+        "Cognito"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "waf",
+      "title": "AWS WAF",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "aliases": [
+        "AWS WAF",
+        "WAF",
+        "Web Application Firewall"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "shield",
+      "title": "AWS Shield",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html",
+      "aliases": [
+        "AWS Shield",
+        "Shield Advanced",
+        "Shield Standard",
+        "Shield"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "guardduty",
+      "title": "Amazon GuardDuty",
+      "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html",
+      "aliases": [
+        "Amazon GuardDuty",
+        "GuardDuty"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "inspector",
+      "title": "Amazon Inspector",
+      "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+      "aliases": [
+        "Amazon Inspector",
+        "Inspector"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "macie",
+      "title": "Amazon Macie",
+      "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+      "aliases": [
+        "Amazon Macie",
+        "Macie"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "acm",
+      "title": "AWS Certificate Manager",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
+      "aliases": [
+        "AWS Certificate Manager",
+        "Certificate Manager",
+        "ACM"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "cloudwatch",
+      "title": "Amazon CloudWatch",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+      "aliases": [
+        "Amazon CloudWatch",
+        "CloudWatch"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "cloudtrail",
+      "title": "AWS CloudTrail",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html",
+      "aliases": [
+        "AWS CloudTrail",
+        "CloudTrail"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "config",
+      "title": "AWS Config",
+      "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+      "aliases": [
+        "AWS Config"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "backup",
+      "title": "AWS Backup",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+      "aliases": [
+        "AWS Backup",
+        "Backup Vault Lock"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "cloudformation",
+      "title": "AWS CloudFormation",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+      "aliases": [
+        "AWS CloudFormation",
+        "CloudFormation"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "cost-explorer",
+      "title": "AWS Cost Explorer",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+      "aliases": [
+        "AWS Cost Explorer",
+        "Cost Explorer"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "budgets",
+      "title": "AWS Budgets",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html",
+      "aliases": [
+        "AWS Budgets",
+        "Budgets"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "optimizer",
+      "title": "Rightsizing y AWS Compute Optimizer",
+      "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html",
+      "aliases": [
+        "AWS Compute Optimizer",
+        "Compute Optimizer",
+        "rightsizing"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "athena",
+      "title": "Amazon Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+      "aliases": [
+        "Amazon Athena",
+        "Athena"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "athena-partition",
+      "title": "Particiones en Athena",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/partitions.html",
+      "aliases": [
+        "Athena partitions",
+        "particiones de Athena",
+        "partition projection"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "redshift",
+      "title": "Amazon Redshift",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html",
+      "aliases": [
+        "Amazon Redshift",
+        "Redshift"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "spectrum",
+      "title": "Redshift Spectrum",
+      "url": "https://docs.aws.amazon.com/redshift/latest/dg/c-spectrum-data-files.html",
+      "aliases": [
+        "Redshift Spectrum"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "emr",
+      "title": "Amazon EMR",
+      "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html",
+      "aliases": [
+        "Amazon EMR",
+        "EMR"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "glue",
+      "title": "AWS Glue",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+      "aliases": [
+        "AWS Glue",
+        "Glue"
+      ],
+      "checkedAt": null
+    },
+    {
+      "id": "quicksight",
+      "title": "Amazon QuickSight",
+      "url": "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html",
+      "aliases": [
+        "Amazon QuickSight",
+        "QuickSight"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "dr",
+      "title": "Recuperación ante desastres y RTO/RPO",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+      "aliases": [
+        "RTO",
+        "RPO",
+        "recovery time objective",
+        "recovery point objective",
+        "pilot light",
+        "warm standby",
+        "backup and restore",
+        "disaster recovery",
+        "recuperación ante desastres"
+      ],
+      "checkedAt": "2026-10-10"
+    },
+    {
+      "id": "multi-az",
+      "title": "Arquitectura en varias AZ",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html",
+      "aliases": [
+        "Multi-AZ",
+        "Multi AZ"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "well-architected",
+      "title": "AWS Well-Architected Framework",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "aliases": [
+        "AWS Well-Architected Framework",
+        "Well-Architected Framework",
+        "Well-Architected",
+        "Operational Excellence",
+        "Reliability",
+        "Performance Efficiency",
+        "Cost Optimization",
+        "Sustainability"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "migration-strategies",
+      "title": "Estrategias de migración: 7 Rs",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html",
+      "aliases": [
+        "Rehost",
+        "Replatform",
+        "Retire",
+        "Retain",
+        "Refactor",
+        "Re-architect",
+        "Repurchase",
+        "Relocate",
+        "7 Rs"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "migration-hub",
+      "title": "AWS Migration Hub",
+      "url": "https://docs.aws.amazon.com/migrationhub/latest/ug/whatishub.html",
+      "aliases": [
+        "AWS Migration Hub",
+        "Migration Hub"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "discovery",
+      "title": "AWS Application Discovery Service",
+      "url": "https://docs.aws.amazon.com/application-discovery/latest/userguide/what-is-appdiscovery.html",
+      "aliases": [
+        "AWS Application Discovery Service",
+        "Application Discovery Service"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "backoff-jitter",
+      "title": "Reintentos, retroceso exponencial y jitter",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "aliases": [
+        "exponential backoff",
+        "retroceso exponencial",
+        "jitter",
+        "backoff"
+      ],
+      "checkedAt": "2026-10-11"
+    },
+    {
+      "id": "nat-instance",
+      "title": "NAT instance",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_NAT_Instance.html",
+      "aliases": [
+        "NAT instance",
+        "NAT instances",
+        "instancia NAT",
+        "instancias NAT"
+      ],
+      "checkedAt": "2026-10-11"
+    }
+  ]
+}

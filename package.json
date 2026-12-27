@@ -1,0 +1,15 @@
+{
+  "name": "simulador-aws-saa-c03",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador local de pr\u00e1ctica para AWS SAA-C03",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "instructor": "node --disable-warning=ExperimentalWarning scripts/instructor.mjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

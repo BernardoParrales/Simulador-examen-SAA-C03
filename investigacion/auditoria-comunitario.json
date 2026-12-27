@@ -1,0 +1,417 @@
+{
+  "reviewedCount": 298,
+  "reviewType": "screening de todos los enunciados/opciones; verificación dirigida de hallazgos con fuentes oficiales",
+  "auditDate": "2026-10-10",
+  "excluded": [
+    {
+      "id": "01-4",
+      "reason": "Ambigua: PaaS y FaaS abstraen servidores y SO; no especifica patrón de aplicación ni disparadores para descartar Lambda.",
+      "referenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html"
+    },
+    {
+      "id": "01-18",
+      "reason": "Clave incorrecta: Stop guessing capacity es principio de Reliability (opción C), no Performance Efficiency (B).",
+      "referenceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/design-principles.html"
+    },
+    {
+      "id": "02-2",
+      "reason": "STS AssumeRole no emite sesiones de siete días; requiere política de expiración del derecho a renovar o una solución de acceso a objetos mejor especificada.",
+      "referenceUrl": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+    },
+    {
+      "id": "02-3",
+      "reason": "Las opciones A y C expresan lo mismo. El deny del código sólo restringe cuentas distintas, no todos los buckets salvo uno; el deny implícito no anula otros allows.",
+      "referenceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    },
+    {
+      "id": "02-4",
+      "reason": "Varias opciones permiten exigir MFA: política IAM y bucket policy. No define contexto que haga única B.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html"
+    },
+    {
+      "id": "02-5",
+      "reason": "aws:CurrentTime compara fechas y horas completas; no representa directamente un horario recurrente diario 09:00–17:00.",
+      "referenceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html"
+    },
+    {
+      "id": "02-11",
+      "reason": "Falta Effect del statement; la condición IpAddress puede aplicarse a Allow o Deny. Ambas opciones A/B dependen de ese dato.",
+      "referenceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html"
+    },
+    {
+      "id": "02-20",
+      "reason": "Selección arbitraria de dos acciones: MFA protege sesiones raíz, no una lista exclusiva de login y cambios de cuenta.",
+      "referenceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+    },
+    {
+      "id": "03-12",
+      "reason": "Dedicated Instances también usan hardware dedicado a una cuenta. Falta requisito de control de host/licencias para distinguir Dedicated Hosts.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-instance.html"
+    },
+    {
+      "id": "03-17",
+      "reason": "Health check grace period evita sustitución prematura por Auto Scaling; el balanceador envía tráfico según sus health checks. No garantiza que el grace period impida recibir tráfico.",
+      "referenceUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/health-check-grace-period.html"
+    },
+    {
+      "id": "03-28",
+      "reason": "Amazon QLDB finalizó soporte el 31 de julio de 2025; no es recomendación actual para diseñar una aplicación.",
+      "referenceUrl": "https://docs.aws.amazon.com/qldb/latest/developerguide/getting-started-step-7.html"
+    },
+    {
+      "id": "04-1",
+      "reason": "S3 Standard e Intelligent-Tiering Frequent Access ofrecen rendimiento de milisegundos comparable; no justifica un único ganador por latencia/throughput.",
+      "referenceUrl": "https://aws.amazon.com/s3/storage-classes/"
+    },
+    {
+      "id": "04-8",
+      "reason": "AWS también administra las claves KMS administradas por AWS; falta criterio de claves administradas específicamente por S3, menor costo o auditoría para distinguir B/C.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html"
+    },
+    {
+      "id": "04-19",
+      "reason": "Versioning recupera versiones ante borrado/sobrescritura; no acelera restauración de backup. Falta clase de almacenamiento y RTO.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+    },
+    {
+      "id": "05-2",
+      "reason": "DynamoDB promete rendimiento de milisegundos de un dígito; no submilisegundo para lecturas y escrituras sin caché.",
+      "referenceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+    },
+    {
+      "id": "05-10",
+      "reason": "Read replicas y ElastiCache pueden reducir carga de lectura; faltan tolerancia a datos obsoletos y patrón de consultas/costos para declarar más económica una opción.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    },
+    {
+      "id": "05-12",
+      "reason": "B (manual snapshots) puede cumplir 90 días; C también. No se exige recuperación a punto en el tiempo durante primeros 35 días.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    },
+    {
+      "id": "05-22",
+      "reason": "Amazon QLDB finalizó soporte el 31 de julio de 2025; no es recomendación actual para diseñar una aplicación.",
+      "referenceUrl": "https://docs.aws.amazon.com/qldb/latest/developerguide/getting-started-step-7.html"
+    },
+    {
+      "id": "06-9",
+      "reason": "No indica cómo fallan los health checks ni tipo de grupo/balanceador; varios ajustes pueden reducir fallos transitorios.",
+      "referenceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+    },
+    {
+      "id": "06-12",
+      "reason": "WAF con IP set y NACL con deny pueden bloquear IPs; falta tipo de aplicación/capa objetivo.",
+      "referenceUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-ip-set-managing.html"
+    },
+    {
+      "id": "06-15",
+      "reason": "Route 53 y ACM no son obligatorios: puede usar otro DNS y un certificado válido importado/IAM según requisitos de CloudFront. Falta opción genérica correcta.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/CNAMEs.html"
+    },
+    {
+      "id": "07-17",
+      "reason": "Obliga a seleccionar crear claves nuevas antes de eliminar las expuestas; una credencial comprometida debe desactivarse inmediatamente, sin esperar a reemplazarla. No hay tres respuestas inequívocas.",
+      "referenceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html"
+    },
+    {
+      "id": "08-43",
+      "reason": "ECS Anywhere y EKS Anywhere pueden ejecutar contenedores en servidores propios; el enunciado no requiere ECS ni excluye Kubernetes.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-anywhere.html"
+    },
+    {
+      "id": "09-12",
+      "reason": "S3 cifra por defecto todas las nuevas cargas con SSE-S3 desde enero de 2023. El ejemplo de crear un bucket sin cifrado es obsoleto; tampoco especifica KMS.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html"
+    },
+    {
+      "id": "09-13",
+      "reason": "Secrets Manager y Parameter Store soportan cifrado y versiones; falta costo, rotación u otro criterio para distinguirlos.",
+      "referenceUrl": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/whats-in-a-secret.html"
+    },
+    {
+      "id": "09-20",
+      "reason": "CloudTrail Lake y Athena consultan historia con SQL; falta ubicación actual de los cinco años de logs, frecuencia y criterio de eficiencia.",
+      "referenceUrl": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html"
+    },
+    {
+      "id": "11-6",
+      "reason": "Kinesis Data Analytics for SQL dejó de operar el 27 de enero de 2026; usar nombre/servicio actual requiere reescribir opciones.",
+      "referenceUrl": "https://docs.aws.amazon.com/kinesisanalytics/latest/dev/discontinuation.html"
+    },
+    {
+      "id": "11-7",
+      "reason": "EMR y AWS Glue ejecutan Spark con infraestructura administrada; no especifica personalización de clúster, ETL o dependencia que distinga B/C.",
+      "referenceUrl": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+    },
+    {
+      "id": "11-14",
+      "reason": "CloudWatch Logs Insights ya soporta SQL; el costo relativo de exportar a S3/Athena depende de volumen, retención y frecuencia.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+    },
+    {
+      "id": "11-17",
+      "reason": "Permisos de Glue Catalog por sí solos no restringen los datos en S3. Requiere aclarar permisos S3/Lake Formation y posibles accesos alternos.",
+      "referenceUrl": "https://docs.aws.amazon.com/athena/latest/ug/lf-athena-user-permissions.html"
+    },
+    {
+      "id": "11-20",
+      "reason": "Confunde alerta por volumen diario del workgroup con límite por consulta: el primero no cancela consultas automáticamente.",
+      "referenceUrl": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-setting-control-limits-cloudwatch.html"
+    },
+    {
+      "id": "12-3",
+      "reason": "Backup and restore puede satisfacer RPO 1h/RTO 4h y ser más barato; faltan tamaño y tiempo real de restauración para exigir Pilot light.",
+      "referenceUrl": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+    },
+    {
+      "id": "12-15",
+      "reason": "DynamoDB sí admite transacciones ACID entre items/tablas y escala lectura; falta requisito relacional para excluirlo.",
+      "referenceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html"
+    },
+    {
+      "id": "12-16",
+      "reason": "Lambda y DynamoDB on-demand tienen cuotas y velocidad de escalado; no garantizan un salto instantáneo 10x sin preparación. Scheduled scaling también puede cumplir un lanzamiento previsible.",
+      "referenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html"
+    },
+    {
+      "id": "12-17",
+      "reason": "Atribuye causa a geografía sin métricas ni diagnósticos; varias causas de latencia pueden justificar otras opciones.",
+      "referenceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/monitor-resources.html"
+    },
+    {
+      "id": "13-1",
+      "reason": "La duración futura sólo está garantizada durante dos años; una reserva de tres años introduce compromiso adicional, Spot tampoco se descarta explícitamente.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+    },
+    {
+      "id": "13-11",
+      "reason": "Programar conversiones Single-AZ/Multi-AZ no garantiza disponibilidad al inicio del horario ni tiempo/costo fijo; faltan motor, duración de conversión y objetivos operativos.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    },
+    {
+      "id": "13-13",
+      "reason": "Reducir memoria Lambda reduce CPU y puede aumentar duración; consumo máximo de memoria no basta para inferir ahorro de seis veces ni elegir 512 MB sin medición.",
+      "referenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+    },
+    {
+      "id": "13-20",
+      "reason": "No especifica tolerancia a interrupciones ni capacidad Spot disponible y tiempo de arranque; la arquitectura no garantiza manejar un salto instantáneo 10x.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+    },
+    {
+      "id": "14-7",
+      "reason": "Enable Multi-AZ también escala lecturas si es Multi-AZ DB cluster; faltan tipo de despliegue y motor para exigir exactamente A,D,E.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    },
+    {
+      "id": "14-11",
+      "reason": "Un Allow a un rol no revoca otros Allows de identidad/recurso en la misma cuenta. Varias estrategias de Deny pueden cumplir; no define política completa.",
+      "referenceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    },
+    {
+      "id": "14-14",
+      "reason": "Costo de Client VPN frente a Site-to-Site VPN depende de usuarios, horas, conectividad existente y endpoints; no proporciona esos datos.",
+      "referenceUrl": "https://aws.amazon.com/vpn/pricing/"
+    },
+    {
+      "id": "14-15",
+      "reason": "No incluye colas de prioridad en la opción marcada. Step Functions orquesta pero no es una cola priorizada por sí solo.",
+      "referenceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+    },
+    {
+      "id": "01-19",
+      "reason": "Duplicado sustancial de 01-9: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-9.",
+      "referenceUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+    },
+    {
+      "id": "01-21",
+      "reason": "Duplicado sustancial de 01-9: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-9.",
+      "referenceUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+    },
+    {
+      "id": "13-7",
+      "reason": "Duplicado sustancial de 01-26: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-26.",
+      "referenceUrl": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+    },
+    {
+      "id": "03-25",
+      "reason": "Duplicado sustancial de 01-17: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-17.",
+      "referenceUrl": "https://aws.amazon.com/wavelength/"
+    },
+    {
+      "id": "06-21",
+      "reason": "Duplicado sustancial de 01-17: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-17.",
+      "referenceUrl": "https://aws.amazon.com/wavelength/"
+    },
+    {
+      "id": "04-4",
+      "reason": "Duplicado sustancial de 01-2: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-2.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    },
+    {
+      "id": "12-9",
+      "reason": "Duplicado sustancial de 01-2: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-2.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    },
+    {
+      "id": "05-21",
+      "reason": "Duplicado sustancial de 03-27: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 03-27.",
+      "referenceUrl": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+    },
+    {
+      "id": "08-5",
+      "reason": "Duplicado sustancial de 03-14: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 03-14.",
+      "referenceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+    },
+    {
+      "id": "12-11",
+      "reason": "Duplicado sustancial de 03-14: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 03-14.",
+      "referenceUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+    },
+    {
+      "id": "12-7",
+      "reason": "Duplicado sustancial de 03-1: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 03-1.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+    },
+    {
+      "id": "13-2",
+      "reason": "Duplicado sustancial de 03-1: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 03-1.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+    },
+    {
+      "id": "12-6",
+      "reason": "Duplicado sustancial de 08-7: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 08-7.",
+      "referenceUrl": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+    },
+    {
+      "id": "12-13",
+      "reason": "Duplicado sustancial de 08-1: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 08-1.",
+      "referenceUrl": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+    },
+    {
+      "id": "13-6",
+      "reason": "Duplicado sustancial de 12-20: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 12-20.",
+      "referenceUrl": "https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html"
+    },
+    {
+      "id": "13-16",
+      "reason": "Duplicado sustancial de 01-15: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 01-15.",
+      "referenceUrl": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    },
+    {
+      "id": "11-24",
+      "reason": "Duplicado sustancial de 08-46: mismo criterio de elección y habilidad evaluada con cambios superficiales de redacción. Se conserva 08-46.",
+      "referenceUrl": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+    }
+  ],
+  "corrections": [
+    {
+      "id": "01-2",
+      "explanation": "CloudFront caches static objects near viewers and reduces repeated requests to the S3 origin. S3 Transfer Acceleration can improve transfers both to and from S3, but it does not provide a CDN object cache. Cross-Region Replication copies objects for regional redundancy and needs additional routing/delivery design.",
+      "optionExplanations": {
+        "A": "Replication alone is not a globally cached delivery service.",
+        "B": "CloudFront caches S3 objects near users.",
+        "C": "Accelerates uploads and downloads over long distances but does not cache content as a CDN.",
+        "D": "Requires deployment and management of servers."
+      },
+      "referenceUrl": "https://aws.amazon.com/s3/transfer-acceleration/"
+    },
+    {
+      "id": "01-3",
+      "explanation": "AWS is responsible for physical security of its infrastructure. EC2 guest OS patching and security group configuration are customer responsibilities. S3 automatically encrypts new object uploads by default with SSE-S3; customers still choose the encryption configuration, access controls and, when relevant, key policies.",
+      "optionExplanations": {
+        "A": "Customers govern encryption configuration and keys where applicable; new S3 uploads are automatically encrypted by AWS.",
+        "B": "Customers patch EC2 guest operating systems.",
+        "C": "AWS secures the physical facilities.",
+        "D": "Customers configure security groups."
+      },
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-bucket-encryption.html"
+    },
+    {
+      "id": "02-17",
+      "explanation": "An action without an applicable Allow is implicitly denied. An applicable explicit Deny overrides an Allow. Effective permissions depend on identity and resource policies, permissions boundaries, session policies, SCPs and RCPs as applicable; there is not a general rule to return Allow before checking all applicable restrictions.",
+      "referenceUrl": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    },
+    {
+      "id": "03-19",
+      "explanation": "Lambda creates execution environments for concurrent S3-triggered invocations, subject to concurrency quotas and per-function scaling rate. Reserved concurrency allocates and caps concurrency; provisioned concurrency prepares environments. Automatic scaling is bounded, so bursts may require buffering and retries.",
+      "referenceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/scaling-behavior.html"
+    },
+    {
+      "id": "04-14",
+      "explanation": "EBS Snapshot Archive moves snapshots into an archive tier. To automate eligible scheduled snapshots, configure Amazon Data Lifecycle Manager policies with snapshot archiving. Archive changes incremental snapshots to full snapshots and has minimum retention and retrieval considerations.",
+      "referenceUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-archive.html"
+    },
+    {
+      "id": "05-7",
+      "prompt": "A company needs an RDS Multi-AZ DB instance deployment with automatic failover to one standby instance in another Availability Zone. What should be configured?",
+      "explanation": "A Multi-AZ DB instance deployment synchronously maintains one standby for automatic failover; that standby does not serve reads. Multi-AZ DB cluster deployments are different: their two standby instances can serve read traffic.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    },
+    {
+      "id": "05-11",
+      "explanation": "DynamoDB global tables provide local reads and writes across replicas in multiple Regions. Choose the required consistency mode: MREC is the default and uses asynchronous replication with last-writer-wins conflict handling; MRSC provides multi-Region strong consistency in supported configurations. Do not assume all global tables use eventual consistency.",
+      "referenceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+    },
+    {
+      "id": "08-2",
+      "prompt": "An application needs ordered message buffering and deduplication of repeated producer sends within a five-minute interval. Consumers process messages idempotently. Which queue service should be used?",
+      "explanation": "SQS FIFO maintains order within each message group and deduplicates repeated sends with the same deduplication ID during its five-minute window. Consumers must handle redelivery after failures or visibility timeout expiration; queue deduplication alone does not guarantee exactly one business-side effect.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html"
+    },
+    {
+      "id": "08-3",
+      "explanation": "Kinesis Data Streams ingests and retains records for streaming consumers. Partition keys route records to shards and sequence numbers identify order. Capacity and record-size quotas depend on the current stream mode and AWS limits; use the current quotas rather than historical tables. Amazon Data Firehose is managed delivery and Amazon Managed Service for Apache Flink is the current managed stream-processing service.",
+      "referenceUrl": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+    },
+    {
+      "id": "11-18",
+      "prompt": "A streaming application needs all events for a particular user routed to the same Kinesis Data Streams shard. Which partition-key strategy should be used?",
+      "explanation": "Use the user ID as the partition key to route a user’s records to the same shard. This enables per-user ordering strategies, but strict producer order requires correctly sequencing writes and handling retries; PutRecords can return partial failures and does not guarantee ordering by itself.",
+      "referenceUrl": "https://docs.aws.amazon.com/streams/latest/dev/developing-producers-with-sdk.html"
+    },
+    {
+      "id": "12-19",
+      "explanation": "ReceiveMessage makes an SQS message temporarily invisible; consumers delete it after successful processing. If processing fails or the visibility timeout expires, it can be received again. Use idempotent processing and a dead-letter queue where appropriate. SNS and EventBridge have their own retry and persistence capabilities; they do not expose the same queue receive/visibility/delete pattern.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+    },
+    {
+      "id": "12-20",
+      "explanation": "Instance Scheduler on AWS automates start/stop schedules for supported EC2 and RDS instances to reduce compute charges outside working hours. NAT gateways cannot be stopped by Instance Scheduler; their hourly and data charges need separate architectural decisions. Stopped instances can also retain storage charges.",
+      "referenceUrl": "https://docs.aws.amazon.com/solutions/latest/instance-scheduler-on-aws/solution-overview.html"
+    },
+    {
+      "id": "13-9",
+      "explanation": "Cost Explorer forecasts future costs from historical usage. AWS Budgets also supports forecast-based budget alerts; it is inappropriate to claim that Budgets cannot forecast. Cost Explorer is the option here for interactive analysis of trends and forecasts.",
+      "referenceUrl": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html"
+    },
+    {
+      "id": "13-15",
+      "explanation": "CloudFront caching reduces requests and transfer from the origin. Data transfer from eligible AWS origins to CloudFront is not charged as internet origin egress, while delivery, requests and optional features still have their own pricing. Savings depend on viewer geography, cache hit ratio and the current price plan. Transfer Acceleration can speed uploads and downloads but adds transfer charges.",
+      "referenceUrl": "https://aws.amazon.com/cloudfront/pricing/"
+    },
+    {
+      "id": "13-17",
+      "prompt": "A company owns Standard and Convertible Reserved Instances and needs to exchange reservations for a different instance family. Which offering class supports this exchange?",
+      "explanation": "Convertible Reserved Instances can be exchanged for Convertible reservations with different families, subject to value and other conditions. Both Standard and Convertible reservations allow some modifications, so modification and exchange are distinct operations.",
+      "referenceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+    },
+    {
+      "id": "13-18",
+      "prompt": "A database runs on EC2 using an EBS gp3 volume that needs 3,000 IOPS consistently. The volume currently has 16,000 IOPS provisioned and no higher throughput requirement. What should be done to reduce storage IOPS charges?",
+      "explanation": "EBS gp3 includes 3,000 IOPS in its baseline price. Reducing unnecessary additional provisioned IOPS can reduce charges when measured workload and throughput requirements still fit the baseline. RDS gp3 rules depend on engine and storage size and are not implied by this question.",
+      "referenceUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+    },
+    {
+      "id": "14-3",
+      "explanation": "Enable S3 Object Lock and configure an appropriate retention mode, retention period or legal hold to protect object versions with WORM semantics. Object Lock can be enabled when creating a bucket or on an existing versioned bucket; creation is not the only opportunity.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html"
+    },
+    {
+      "id": "14-8",
+      "prompt": "An RDS Multi-AZ DB instance deployment with one standby primarily provides which benefit?",
+      "explanation": "The one-standby Multi-AZ DB instance deployment provides automatic failover for high availability, without read access to that standby. A Multi-AZ DB cluster has two readable standby instances and must be distinguished from this deployment type.",
+      "referenceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    }
+  ]
+}

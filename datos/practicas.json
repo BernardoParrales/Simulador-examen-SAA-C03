@@ -1,0 +1,331 @@
+[
+  {
+    "id": "s3-versiones",
+    "title": "Recuperar un archivo con S3 Versioning",
+    "minutes": 25,
+    "questionIds": [
+      "ES-R029",
+      "ES-C015"
+    ],
+    "objective": "Observar sobrescritura, versiones anteriores y un delete marker en un bucket de laboratorio.",
+    "scope": "Práctica del concepto; no reproduce todas las reglas Lifecycle de ES-C015.",
+    "cost": "Variable: objetos, versiones y solicitudes S3. Usa dos archivos de texto de menos de 10 KB. Revisa las tarifas de tu región y tus créditos; no se garantiza costo cero.",
+    "pricing": "https://aws.amazon.com/s3/pricing/",
+    "permissions": "Permisos limitados para crear y administrar tu bucket de laboratorio, cargar/listar versiones y eliminar sus objetos.",
+    "steps": [
+      {
+        "title": "Crear un bucket privado",
+        "text": "En S3 crea un bucket de propósito general con nombre único saa-lab-versiones-<sufijo>. Elige tu región. Conserva Block Public Access y Object Ownership predeterminados; etiqueta Proyecto=SAA-Lab."
+      },
+      {
+        "title": "Activar versioning",
+        "text": "En Properties habilita Bucket Versioning. Anota el nombre y la región. No habilites Object Lock para este ejercicio."
+      },
+      {
+        "title": "Subir dos versiones",
+        "text": "Sube nota.txt con el texto versión 1. Cambia su contenido a versión 2 y vuelve a subirlo con la misma clave. En Show versions identifica dos Version IDs."
+      },
+      {
+        "title": "Observar un borrado",
+        "text": "Borra solo el objeto actual sin especificar Version ID. Activa Show versions y observa el delete marker; las versiones previas permanecen."
+      },
+      {
+        "title": "Recuperar y documentar",
+        "text": "En este bucket de laboratorio elimina únicamente el delete marker creado en el paso anterior. Descarga la versión visible y explica por qué borrar el objeto no eliminó las otras versiones."
+      }
+    ],
+    "checkpoints": [
+      "Registra ambos Version IDs y el contenido recuperado.",
+      "Explica qué diferencia hay entre borrar un objeto y borrar una versión concreta."
+    ],
+    "cleanup": [
+      "Solo en el bucket creado para este ejercicio: vacíalo incluyendo todas las versiones y delete markers.",
+      "Elimina el bucket y confirma que no aparece en la lista. Suspender versioning no elimina versiones existentes."
+    ],
+    "references": [
+      {
+        "title": "AWS: S3 Versioning",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      }
+    ]
+  },
+  {
+    "id": "s3-privado",
+    "title": "Comprobar que un bucket S3 permanece privado",
+    "minutes": 20,
+    "questionIds": [
+      "ES-S009",
+      "ES-S011"
+    ],
+    "objective": "Distinguir acceso autenticado, acceso público y propiedad de objetos.",
+    "scope": "Concepto de privacidad S3; no se concede acceso público ni se cambian controles de la cuenta.",
+    "cost": "Variable: almacenamiento mínimo y solicitudes S3. Un objeto de texto es suficiente.",
+    "pricing": "https://aws.amazon.com/s3/pricing/",
+    "permissions": "Permisos sobre tu bucket de laboratorio para administrar su configuración y un objeto de prueba.",
+    "steps": [
+      {
+        "title": "Crear el bucket",
+        "text": "Crea un bucket nuevo con prefijo saa-lab-privado. Mantén las cuatro opciones Block Public Access activas y Object Ownership en Bucket owner enforced."
+      },
+      {
+        "title": "Cargar una muestra",
+        "text": "Sube saludo.txt con datos ficticios de menos de 10 KB. Comprueba que puedes abrirlo autenticado con tus permisos."
+      },
+      {
+        "title": "Consultar configuraciones",
+        "text": "En Permissions verifica Block Public Access, ACLs deshabilitadas y ausencia de políticas que autoricen acceso público."
+      },
+      {
+        "title": "Comparar acceso anónimo",
+        "text": "Copia el Object URL y ábrelo en una ventana privada sin sesión AWS. Registra la denegación. Abrir mediante la consola puede usar una URL prefirmada y no prueba que el objeto sea público."
+      },
+      {
+        "title": "Explicar el resultado",
+        "text": "Escribe por qué cifrar el archivo y bloquear el acceso público resuelven problemas distintos. No desactives los controles para continuar."
+      }
+    ],
+    "checkpoints": [
+      "Object URL sin autenticación denegada.",
+      "Bucket owner enforced visible; explica por qué no se necesitan ACLs."
+    ],
+    "cleanup": [
+      "Borra el objeto de prueba y elimina únicamente este bucket de laboratorio."
+    ],
+    "references": [
+      {
+        "title": "AWS: Block Public Access",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      },
+      {
+        "title": "AWS: Object Ownership",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html"
+      }
+    ]
+  },
+  {
+    "id": "sqs-reintentos",
+    "title": "Observar reintentos y una DLQ en SQS",
+    "minutes": 30,
+    "questionIds": [
+      "ES-R010",
+      "ES-R011",
+      "ES-R012",
+      "ES-R038"
+    ],
+    "objective": "Ver que recibir un mensaje no equivale a borrarlo y aislar mensajes que superan los intentos configurados.",
+    "scope": "Colas Standard y consumidor manual; no simula idempotencia de un sistema completo.",
+    "cost": "Variable por solicitudes SQS. Usa un solo mensaje y evita el sondeo continuo; revisa tu cuota gratuita disponible.",
+    "pricing": "https://aws.amazon.com/sqs/pricing/",
+    "permissions": "Permisos para crear/configurar/eliminar las dos colas de laboratorio y enviar/recibir/borrar mensajes.",
+    "steps": [
+      {
+        "title": "Crear colas",
+        "text": "Crea saa-lab-dlq y saa-lab-trabajos, ambas Standard y en la misma región. No agregues políticas públicas."
+      },
+      {
+        "title": "Configurar reintentos",
+        "text": "En trabajos configura visibility timeout de 30 segundos y DLQ saa-lab-dlq con maxReceiveCount=3. Usa retención de 1 día en origen y 4 días en DLQ."
+      },
+      {
+        "title": "Enviar y recibir",
+        "text": "Envía un mensaje de texto ficticio. Recíbelo desde Send and receive messages y no lo borres. Anota Message ID y ApproximateReceiveCount si se muestra."
+      },
+      {
+        "title": "Dejarlo reaparecer",
+        "text": "Espera al vencimiento de visibilidad y vuelve a recibir sin borrar. Repite de forma manual; el sondeo de la consola también cuenta como recepción."
+      },
+      {
+        "title": "Revisar la DLQ",
+        "text": "Tras superar el umbral y esperar el procesamiento, consulta la DLQ. Observa el mensaje y explica dónde investigarías la causa. La entrega Standard puede repetir mensajes."
+      }
+    ],
+    "checkpoints": [
+      "Mensaje vuelve a ser visible sin DeleteMessage.",
+      "Mensaje aislado en DLQ; registra el ID y el recuento observado."
+    ],
+    "cleanup": [
+      "Elimina únicamente saa-lab-trabajos y saa-lab-dlq creadas para esta práctica. Confirma ambas eliminaciones."
+    ],
+    "references": [
+      {
+        "title": "AWS: Visibility timeout",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+      },
+      {
+        "title": "AWS: Dead-letter queues",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      }
+    ]
+  },
+  {
+    "id": "dynamodb-query",
+    "title": "Comparar Query y Scan en DynamoDB",
+    "minutes": 30,
+    "questionIds": [
+      "ES-P038",
+      "ES-P006",
+      "ES-C028"
+    ],
+    "objective": "Relacionar la clave de partición con el patrón de acceso y distinguir Query de un escaneo con filtro.",
+    "scope": "Tabla pequeña; no reproduce throttling de una carga grande ni benchmark de costos.",
+    "cost": "Variable: lecturas/escrituras On-Demand y almacenamiento. Máximo diez ítems pequeños, sin backups, global tables ni DAX.",
+    "pricing": "https://aws.amazon.com/dynamodb/pricing/",
+    "permissions": "Permisos para crear/configurar/eliminar una tabla de laboratorio e insertar/consultar sus ítems.",
+    "steps": [
+      {
+        "title": "Crear tabla",
+        "text": "Crea saa-lab-eventos con partition key dispositivo de tipo String y sort key instante de tipo String. Selecciona capacidad On-Demand; desactiva funciones opcionales pagadas que no necesites."
+      },
+      {
+        "title": "Crear datos ficticios",
+        "text": "Inserta seis ítems: dispositivo d1 o d2 y tres instantes ISO distintos por dispositivo. Agrega estado=ok o error."
+      },
+      {
+        "title": "Ejecutar Query",
+        "text": "En Explore table items selecciona Query, introduce dispositivo=d1 y un rango de instante. Observa qué ítems cumplen la condición de clave."
+      },
+      {
+        "title": "Ejecutar Scan",
+        "text": "Ejecuta Scan con filtro dispositivo=d1 sobre esta tabla pequeña. Compara los resultados y explica que el filtro se aplica después de leer."
+      },
+      {
+        "title": "Revisar consistencia",
+        "text": "Sobre la tabla base compara los modos de lectura eventual y fuerte. Una muestra pequeña puede devolver el mismo dato en ambos; eso no convierte una lectura eventual en una garantía fuerte."
+      }
+    ],
+    "checkpoints": [
+      "Query requiere el valor de partition key.",
+      "Scan con filtro puede devolver lo mismo, pero no evita leer los ítems examinados."
+    ],
+    "cleanup": [
+      "Elimina únicamente la tabla saa-lab-eventos y comprueba que no creaste backups o exportaciones adicionales."
+    ],
+    "references": [
+      {
+        "title": "AWS: Query",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html"
+      },
+      {
+        "title": "AWS: Scan",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html"
+      },
+      {
+        "title": "AWS: Read consistency",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html"
+      }
+    ]
+  },
+  {
+    "id": "vpc-rutas",
+    "title": "Construir una VPC y comparar sus rutas",
+    "minutes": 30,
+    "questionIds": [
+      "ES-S020",
+      "ES-R025",
+      "ES-C021"
+    ],
+    "objective": "Identificar el papel de subredes, tablas de rutas e Internet Gateway.",
+    "scope": "Solo topología de red. No despliega instancias ni NAT; no demuestra conectividad de una aplicación o failover de NAT.",
+    "cost": "En este alcance no se usan componentes VPC con cargo de NAT, endpoints privados o IPv4 pública. Revisa la tarifa y evita que el asistente agregue esos recursos.",
+    "pricing": "https://aws.amazon.com/vpc/pricing/",
+    "permissions": "Permisos limitados para crear/administrar/eliminar la VPC, subredes, rutas, Internet Gateway y un security group de laboratorio.",
+    "steps": [
+      {
+        "title": "Crear solo la VPC",
+        "text": "En VPC selecciona VPC only: nombre saa-lab-red y CIDR 10.90.0.0/16. No uses una plantilla que agregue NAT gateways automáticamente."
+      },
+      {
+        "title": "Crear dos subredes",
+        "text": "Crea publica-a 10.90.1.0/24 y privada-a 10.90.11.0/24 en una AZ. Anota sus IDs; esto es una comparación de rutas, no alta disponibilidad."
+      },
+      {
+        "title": "Agregar Internet Gateway",
+        "text": "Crea y adjunta un Internet Gateway a esta VPC. Crea una tabla publica y agrega 0.0.0.0/0 hacia ese gateway; asóciala solo con publica-a."
+      },
+      {
+        "title": "Revisar la subred privada",
+        "text": "Asocia privada-a a otra tabla con únicamente la ruta local. Explica por qué no tiene salida a internet. No crees NAT ni EC2 para este alcance."
+      },
+      {
+        "title": "Examinar security groups",
+        "text": "Crea un security group de laboratorio sin reglas de entrada. Observa la regla de salida y explica que una ruta y una regla de seguridad cumplen funciones distintas. Sin una carga ejecutándose no estás comprobando tráfico."
+      }
+    ],
+    "checkpoints": [
+      "Tabla pública tiene ruta al IGW; tabla privada solo ruta local.",
+      "Explica que una ruta al IGW no basta: una instancia también necesitaría direccionamiento público y reglas adecuadas."
+    ],
+    "cleanup": [
+      "Elimina el security group de laboratorio y las dos subredes.",
+      "Elimina tablas de rutas personalizadas, desadjunta y elimina el IGW, y elimina esta VPC. No modifiques la VPC por defecto."
+    ],
+    "references": [
+      {
+        "title": "AWS: Create a VPC",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html"
+      },
+      {
+        "title": "AWS: Security groups",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/creating-security-groups.html"
+      }
+    ]
+  },
+  {
+    "id": "lambda-sqs",
+    "title": "Procesar mensajes SQS con Lambda",
+    "minutes": 40,
+    "questionIds": [
+      "ES-R015",
+      "ES-C032"
+    ],
+    "objective": "Observar un consumidor administrado y la diferencia entre invocación, procesamiento y reintentos.",
+    "scope": "Un mensaje correcto y otro que falla. El laboratorio no implementa idempotencia completa ni todas las respuestas parciales de lote.",
+    "cost": "Variable: SQS, duración/invocaciones Lambda y logs CloudWatch. Memoria 128 MB, timeout 3 s, batch size 1, máximo tres mensajes. Detén el mapping al terminar.",
+    "pricing": "https://aws.amazon.com/lambda/pricing/",
+    "permissions": "Permisos para los recursos de laboratorio y un rol de ejecución Lambda restringido a su cola y logs; PassRole sobre ese rol si lo creas.",
+    "steps": [
+      {
+        "title": "Crear origen y DLQ",
+        "text": "Crea dos colas Standard privadas en la misma región. Configura DLQ con maxReceiveCount=3, retención de 1 y 4 días y visibilidad de origen 30 segundos."
+      },
+      {
+        "title": "Crear función y rol",
+        "text": "Crea una Lambda Node.js usando un runtime admitido en la consola. Utiliza un rol exclusivo del laboratorio con permisos de recibir/borrar/leer atributos solo de esa cola y escribir sus logs; no uses AdministratorAccess."
+      },
+      {
+        "title": "Agregar código de prueba",
+        "text": "Usa el código del manual del laboratorio: registra el ID y falla si body es error. Configura 128 MB y timeout 3 segundos. Los mensajes y los logs deben contener datos ficticios."
+      },
+      {
+        "title": "Conectar y enviar",
+        "text": "Agrega un trigger SQS para la cola origen con batch size=1 y batching window=0. Envía un mensaje ok y uno error; no hagas polling manual de la cola mientras pruebas el trigger."
+      },
+      {
+        "title": "Observar y detener",
+        "text": "Mira CloudWatch Logs: ok se procesa; error se reintenta y puede llegar a DLQ. Deshabilita el event source mapping al terminar. Explica por qué un consumidor de entrega al menos una vez debe ser idempotente."
+      }
+    ],
+    "checkpoints": [
+      "Log del Message ID correcto y del mensaje que falla.",
+      "DLQ contiene el mensaje problemático; el mapping quedó deshabilitado."
+    ],
+    "cleanup": [
+      "Elimina el mapping, la función, ambas colas y el log group creado por esta función.",
+      "Elimina solo el rol exclusivo del laboratorio y su política propia cuando ya no tengan dependencias. Confirma los nombres de todos los recursos eliminados."
+    ],
+    "references": [
+      {
+        "title": "AWS: Lambda with SQS",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+      },
+      {
+        "title": "AWS: Configure SQS event source",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html"
+      },
+      {
+        "title": "AWS: CloudWatch pricing",
+        "url": "https://aws.amazon.com/cloudwatch/pricing/"
+      }
+    ]
+  }
+]

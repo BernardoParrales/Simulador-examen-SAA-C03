@@ -1,0 +1,7 @@
+# Progreso personal y procesos locales
+datos/progreso.sqlite*
+datos/servidor*.log
+datos/servidor.pid
+instructor/notas/
+respaldos/
+node_modules/
